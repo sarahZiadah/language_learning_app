@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:language_learning_app/components/category.dart';
+import 'package:language_learning_app/screens/numbers_page.dart';
 
 class Homepage extends StatelessWidget {
   const Homepage({super.key});
@@ -8,52 +10,40 @@ class Homepage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Color(0xffFFF4D9),
       appBar: AppBar(
-        title: Text("Toku App", style: TextStyle(color: Color(0xff49332A))),
+        titleSpacing: 0.0,
+        title: Row(
+          children: [
+            Image.asset(
+              'assets/images/logo/Gemini_Generated_Image_3h5ewu3h5ewu3h5e.png',
+              fit: BoxFit.contain,
+              height: 70.0,
+            ),
+            Text("Toku App", style: TextStyle(color: Color(0xff49332A))),
+          ],
+        ),
         backgroundColor: Color(0xffFFF4D9),
-        // elevation: 3.0,
-        // shadowColor: Colors.grey,
       ),
-      body: Column(
-        children: [
-          child(Color.fromARGB(255, 254, 127, 0), "Numbers"),
-          child(Color(0xff7D40A2), "Family Members"),
-          child(Color(0xff528031), "Colors"),
-          child(Color(0xff47A5CB), "Phrases"),
-        ],
+      body: Padding(
+        padding: const EdgeInsets.only(top: 15.0),
+        child: Column(
+          children: [
+            Category(Color.fromARGB(255, 254, 127, 0), "Numbers", () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return numbers_page();
+                  },
+                ),
+              );
+            }),
+            Category(Color(0xff7D40A2), "Family Members", () {}),
+            Category(Color(0xff528031), "Colors", () {}),
+            Category(Color(0xff47A5CB), "Phrases", () {}),
+          ],
+        ),
       ),
     );
   }
 
-  Widget child(Color color, String name) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10),
-      child: Container(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey, 
-        spreadRadius: 1, 
-        blurRadius: 7, 
-        offset: Offset(2, 5),
-            )
-          ],
-          border: Border.all(color: color, width: 2.0),
-          color: Color.fromARGB(255, 255, 236, 188),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        padding: EdgeInsets.only(left: 18),
-        alignment: Alignment.centerLeft,
-        height: 80,
-        width: double.infinity,
-        child: Text(
-          name,
-          style: TextStyle(
-            fontSize: 18,
-            color: color,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    );
-  }
 }
