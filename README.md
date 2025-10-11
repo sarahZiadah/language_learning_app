@@ -41,12 +41,12 @@ While building this app, I learned how to:
   <img src="assets/images/screenshots/Screenshot_1760201938.png" alt="Main Screen" width="200"/>
 </p>
 
-<p align="center">
+<div align="center">
   <img src="assets/images/screenshots/Screenshot_1760201942.png" alt="Numbers Screen" width="200" hspace="10"/>
   <img src="assets/images/screenshots/Screenshot_1760201947.png" alt="Family Screen" width="200" hspace="10"/>
   <img src="assets/images/screenshots/Screenshot_1760201950.png" alt="Colors Screen" width="200" hspace="10"/>
   <img src="assets/images/screenshots/Screenshot_1760201954.png" alt="Phrases Screen" width="200" hspace="10"/>
-</p>
+</div>
 
 ---
 
