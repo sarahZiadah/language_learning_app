@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:language_learning_app/components/category.dart';
+import 'package:language_learning_app/screens/family_members.dart';
 import 'package:language_learning_app/screens/numbers_page.dart';
+import 'package:language_learning_app/screens/colors_page.dart';
+import 'package:language_learning_app/screens/pharses.dart';
 
 class Homepage extends StatelessWidget {
   const Homepage({super.key});
@@ -37,9 +40,21 @@ class Homepage extends StatelessWidget {
                 ),
               );
             }),
-            Category(Color(0xff7D40A2), "Family Members", () {}),
-            Category(Color(0xff528031), "Colors", () {}),
-            Category(Color(0xff47A5CB), "Phrases", () {}),
+            Category(Color(0xff7D40A2), "Family Members", () {
+              Navigator.push(context, MaterialPageRoute(builder: (context){
+                return FamilyMembers();
+              }));
+            }),
+            Category(Color(0xff528031), "Colors", () {
+              Navigator.push(context, MaterialPageRoute(builder: (context){
+                return colors_page();
+              }));
+            }),
+            Category(Color(0xff47A5CB), "Phrases", () {
+              Navigator.push(context, MaterialPageRoute(builder: (context){
+                return Pharses();
+              }));
+            }),
           ],
         ),
       ),
